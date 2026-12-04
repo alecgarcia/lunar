@@ -24,6 +24,8 @@ return [
     'default_unset_blocked' => 'The default location cannot be unset. Make another location the default instead.',
     'accepts_pickup' => 'Klanten kunnen hier afhalen',
     'accepts_pickup_hint' => 'Bied deze locatie aan als afhaalpunt bij het afrekenen.',
+    'taxes_pickup_orders' => 'Afhaalbestellingen op deze locatie belasten',
+    'taxes_pickup_orders_hint' => 'Bereken belasting op basis van het adres van deze locatie voor artikelen die hier worden afgehaald.',
 
     'section_details' => 'Details',
     'section_address' => 'Adres',

@@ -26,6 +26,7 @@ class LocationEditController
                 'handle' => $location->handle,
                 'default' => $location->default,
                 'accepts_pickup' => $location->accepts_pickup,
+                'taxes_pickup_orders' => $location->taxes_pickup_orders,
                 ...$location->only(LocationRequest::ADDRESS_FIELDS),
             ],
             'countries' => Country::orderBy('name')->get(['id', 'name']),

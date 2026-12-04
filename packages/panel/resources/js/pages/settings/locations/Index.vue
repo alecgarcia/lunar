@@ -85,6 +85,7 @@ const createForm = useForm({
     handle: '',
     default: false as boolean,
     accepts_pickup: false as boolean,
+    taxes_pickup_orders: true as boolean,
 });
 
 const openCreate = (): void => {
@@ -188,6 +189,10 @@ const submitCreate = (): void => {
             <label class="flex items-center gap-3 cursor-pointer">
                 <Toggle :on="createForm.accepts_pickup" @toggle="createForm.accepts_pickup = !createForm.accepts_pickup" />
                 <span class="text-[12.5px] text-ink-900 font-medium">{{ t('locations.accepts_pickup') }}</span>
+            </label>
+            <label class="flex items-center gap-3 cursor-pointer">
+                <Toggle :on="createForm.taxes_pickup_orders" @toggle="createForm.taxes_pickup_orders = !createForm.taxes_pickup_orders" />
+                <span class="text-[12.5px] text-ink-900 font-medium">{{ t('locations.taxes_pickup_orders') }}</span>
             </label>
         </div>
         <template #footer>

@@ -24,6 +24,8 @@ return [
     'default_unset_blocked' => 'The default location cannot be unset. Make another location the default instead.',
     'accepts_pickup' => 'Kupci mogu preuzeti ovdje',
     'accepts_pickup_hint' => 'Ponudi ovu lokaciju kao mjesto preuzimanja pri naplati.',
+    'taxes_pickup_orders' => 'Oporezuj narudžbe za preuzimanje prema ovoj lokaciji',
+    'taxes_pickup_orders_hint' => 'Obračunaj porez prema adresi ove lokacije za artikle preuzete ovdje.',
 
     'section_details' => 'Details',
     'section_address' => 'Adresa',

@@ -24,6 +24,8 @@ return [
     'default_unset_blocked' => 'The default location cannot be unset. Make another location the default instead.',
     'accepts_pickup' => 'Клиентите могат да вземат оттук',
     'accepts_pickup_hint' => 'Предлагайте това местоположение като пункт за вземане при плащане.',
+    'taxes_pickup_orders' => 'Облагане на поръчките за вземане според това местоположение',
+    'taxes_pickup_orders_hint' => 'Начислявайте данък според адреса на това местоположение за артикулите, взети оттук.',
 
     'section_details' => 'Details',
     'section_address' => 'Адрес',

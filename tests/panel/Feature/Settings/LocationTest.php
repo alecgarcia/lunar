@@ -110,6 +110,29 @@ test('a location can start and stop accepting pickup', function () {
         ->assertInertia(fn (Assert $page) => $page->where('location.accepts_pickup', false));
 });
 
+test('a location can opt out of taxing its pickup orders', function () {
+    $location = Location::factory()->create(['name' => 'Main']);
+
+    $update = fn (array $data) => $this->put(route('panel.settings.locations.update', $location), [
+        'name' => 'Main',
+        'handle' => $location->handle,
+        ...$data,
+    ])->assertSessionHas('success');
+
+    // Leaving the flag out of an update keeps the default.
+    $update([]);
+    expect($location->fresh()->taxes_pickup_orders)->toBeTrue();
+
+    $update(['taxes_pickup_orders' => false]);
+    expect($location->fresh()->taxes_pickup_orders)->toBeFalse();
+
+    $update([]);
+    expect($location->fresh()->taxes_pickup_orders)->toBeFalse();
+
+    $this->get(route('panel.settings.locations.edit', $location))
+        ->assertInertia(fn (Assert $page) => $page->where('location.taxes_pickup_orders', false));
+});
+
 test('unsetting default on the default location is rejected with a flash error', function () {
     $location = Location::factory()->create(['default' => true]);
 

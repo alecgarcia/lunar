@@ -24,6 +24,8 @@ return [
     'default_unset_blocked' => 'The default location cannot be unset. Make another location the default instead.',
     'accepts_pickup' => 'Az ügyfelek itt átvehetik',
     'accepts_pickup_hint' => 'Kínálja fel ezt a helyszínt átvételi pontként a pénztárban.',
+    'taxes_pickup_orders' => 'Az átvételes rendelések adóztatása e helyszín szerint',
+    'taxes_pickup_orders_hint' => 'Az itt átvett tételek adója a helyszín címe alapján kerül felszámításra.',
 
     'section_details' => 'Details',
     'section_address' => 'Cím',

@@ -24,6 +24,8 @@ return [
     'default_unset_blocked' => 'The default location cannot be unset. Make another location the default instead.',
     'accepts_pickup' => 'يمكن للعملاء الاستلام من هنا',
     'accepts_pickup_hint' => 'اعرض هذا الموقع كنقطة استلام عند الدفع.',
+    'taxes_pickup_orders' => 'احتساب ضريبة طلبات الاستلام حسب هذا الموقع',
+    'taxes_pickup_orders_hint' => 'احتسب الضريبة وفق عنوان هذا الموقع على العناصر المستلمة منه.',
 
     'section_details' => 'Details',
     'section_address' => 'العنوان',

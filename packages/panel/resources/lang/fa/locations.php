@@ -24,6 +24,8 @@ return [
     'default_unset_blocked' => 'The default location cannot be unset. Make another location the default instead.',
     'accepts_pickup' => 'مشتریان می‌توانند از اینجا تحویل بگیرند',
     'accepts_pickup_hint' => 'این مکان را هنگام پرداخت به‌عنوان نقطه تحویل حضوری ارائه دهید.',
+    'taxes_pickup_orders' => 'محاسبه مالیات سفارش‌های تحویل حضوری بر اساس این مکان',
+    'taxes_pickup_orders_hint' => 'برای اقلامی که از اینجا تحویل گرفته می‌شوند، مالیات را بر اساس نشانی این مکان محاسبه کنید.',
 
     'section_details' => 'Details',
     'section_address' => 'نشانی',

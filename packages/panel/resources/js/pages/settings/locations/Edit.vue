@@ -21,6 +21,7 @@ type Location = {
     handle: string;
     default: boolean;
     accepts_pickup: boolean;
+    taxes_pickup_orders: boolean;
     line_one: string | null;
     line_two: string | null;
     line_three: string | null;
@@ -52,6 +53,7 @@ const form = usePanelForm({
     handle: props.location.handle,
     default: props.location.default,
     accepts_pickup: props.location.accepts_pickup,
+    taxes_pickup_orders: props.location.taxes_pickup_orders,
     line_one: props.location.line_one ?? '',
     line_two: props.location.line_two ?? '',
     line_three: props.location.line_three ?? '',
@@ -146,6 +148,13 @@ const confirmDestroy = (): void => {
                 <div>
                     <div class="text-[12.5px] text-ink-900 font-medium">{{ t('locations.accepts_pickup') }}</div>
                     <div class="text-[11px] text-ink-500">{{ t('locations.accepts_pickup_hint') }}</div>
+                </div>
+            </label>
+            <label class="flex items-center gap-3 mt-4 cursor-pointer">
+                <Toggle :on="form.taxes_pickup_orders" @toggle="form.taxes_pickup_orders = !form.taxes_pickup_orders" />
+                <div>
+                    <div class="text-[12.5px] text-ink-900 font-medium">{{ t('locations.taxes_pickup_orders') }}</div>
+                    <div class="text-[11px] text-ink-500">{{ t('locations.taxes_pickup_orders_hint') }}</div>
                 </div>
             </label>
         </Section>

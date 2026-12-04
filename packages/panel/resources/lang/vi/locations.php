@@ -24,6 +24,8 @@ return [
     'default_unset_blocked' => 'The default location cannot be unset. Make another location the default instead.',
     'accepts_pickup' => 'Khách hàng có thể đến lấy hàng tại đây',
     'accepts_pickup_hint' => 'Cung cấp địa điểm này làm điểm lấy hàng khi thanh toán.',
+    'taxes_pickup_orders' => 'Tính thuế đơn lấy hàng theo địa điểm này',
+    'taxes_pickup_orders_hint' => 'Áp dụng thuế theo địa chỉ của địa điểm này cho các mặt hàng được lấy tại đây.',
 
     'section_details' => 'Details',
     'section_address' => 'Địa chỉ',

@@ -24,6 +24,8 @@ return [
     'default_unset_blocked' => 'The default location cannot be unset. Make another location the default instead.',
     'accepts_pickup' => 'Os clientes podem retirar aqui',
     'accepts_pickup_hint' => 'Oferecer este local como ponto de retirada no checkout.',
+    'taxes_pickup_orders' => 'Tributar retiradas conforme este local',
+    'taxes_pickup_orders_hint' => 'Cobrar o imposto do endereço deste local nos itens retirados aqui.',
 
     'section_details' => 'Details',
     'section_address' => 'Endereço',

@@ -45,6 +45,7 @@ class LocationRequest extends FormRequest
             ],
             'default' => ['sometimes', 'boolean'],
             'accepts_pickup' => ['sometimes', 'boolean'],
+            'taxes_pickup_orders' => ['sometimes', 'boolean'],
             'line_one' => ['sometimes', 'nullable', 'string', 'max:255'],
             'line_two' => ['sometimes', 'nullable', 'string', 'max:255'],
             'line_three' => ['sometimes', 'nullable', 'string', 'max:255'],
@@ -57,8 +58,8 @@ class LocationRequest extends FormRequest
     }
 
     /**
-     * The validated input shaped for the location actions: the default and
-     * pickup flags omitted when absent so an update leaves them untouched.
+     * The validated input shaped for the location actions: the boolean
+     * flags omitted when absent so an update leaves them untouched.
      *
      * @return array<string, mixed>
      */
@@ -73,7 +74,7 @@ class LocationRequest extends FormRequest
 
         $attributes += array_intersect_key($validated, array_flip(self::ADDRESS_FIELDS));
 
-        foreach (['default', 'accepts_pickup'] as $flag) {
+        foreach (['default', 'accepts_pickup', 'taxes_pickup_orders'] as $flag) {
             if (array_key_exists($flag, $validated)) {
                 $attributes[$flag] = (bool) $validated[$flag];
             }

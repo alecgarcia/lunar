@@ -24,6 +24,8 @@ return [
     'default_unset_blocked' => 'The default location cannot be unset. Make another location the default instead.',
     'accepts_pickup' => 'Үйлчлүүлэгчид эндээс очиж авах боломжтой',
     'accepts_pickup_hint' => 'Энэ байршлыг төлбөр хийх үед очиж авах цэг болгон санал болгох.',
+    'taxes_pickup_orders' => 'Очиж авах захиалгад энэ байршлаар татвар ногдуулах',
+    'taxes_pickup_orders_hint' => 'Эндээс очиж авсан бараанд энэ байршлын хаягаар татвар тооцно.',
 
     'section_details' => 'Details',
     'section_address' => 'Хаяг',

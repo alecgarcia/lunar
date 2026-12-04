@@ -24,6 +24,8 @@ return [
     'default_unset_blocked' => 'The default location cannot be unset. Make another location the default instead.',
     'accepts_pickup' => 'Clienții pot ridica de aici',
     'accepts_pickup_hint' => 'Oferă această locație ca punct de ridicare la finalizarea comenzii.',
+    'taxes_pickup_orders' => 'Taxează ridicările conform acestei locații',
+    'taxes_pickup_orders_hint' => 'Aplică taxa corespunzătoare adresei acestei locații pentru articolele ridicate de aici.',
 
     'section_details' => 'Details',
     'section_address' => 'Adresă',
