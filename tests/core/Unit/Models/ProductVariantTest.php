@@ -310,3 +310,18 @@ test('returns variant option values ordered by position', function () {
     expect($variant->load('values')->values->pluck('position')->all())
         ->toBe([1, 2, 3]);
 });
+
+test('identifies a variant by its sku', function () {
+    $variant = ProductVariant::factory()->create(['sku' => 'ABC-123']);
+
+    expect($variant->getIdentifier())->toBe('ABC-123');
+});
+
+test('identifies a variant without a sku by its public id', function (?string $sku) {
+    $variant = ProductVariant::factory()->create(['sku' => $sku]);
+
+    expect($variant->getIdentifier())->toBe($variant->public_id);
+})->with([
+    'null' => [null],
+    'empty string' => [''],
+]);

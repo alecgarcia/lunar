@@ -250,7 +250,7 @@ class ProductVariant extends Base implements HasThumbnailImage, Purchasable, Tra
      */
     public function getIdentifier(): string
     {
-        return $this->sku;
+        return filled($this->sku) ? $this->sku : $this->public_id;
     }
 
     public function images(): BelongsToMany

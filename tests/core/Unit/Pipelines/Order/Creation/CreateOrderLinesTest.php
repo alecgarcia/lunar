@@ -48,3 +48,39 @@ test('can run pipeline', function () {
 
     expect($order->lines)->toHaveCount($cart->lines->count());
 });
+
+test('creates an order line for a variant without a sku', function () {
+    $currency = Currency::factory()->create();
+
+    $cart = Cart::factory()->create([
+        'currency_id' => $currency->id,
+    ]);
+
+    $purchasable = ProductVariant::factory()->create(['sku' => null]);
+
+    Price::factory()->create([
+        'price' => 100,
+        'min_quantity' => 1,
+        'currency_id' => $currency->id,
+        'priceable_type' => $purchasable->getMorphClass(),
+        'priceable_id' => $purchasable->id,
+    ]);
+
+    $cart->lines()->create([
+        'purchasable_type' => $purchasable->getMorphClass(),
+        'purchasable_id' => $purchasable->id,
+        'quantity' => 1,
+    ]);
+
+    $order = Order::factory()->create([
+        'cart_id' => $cart->id,
+    ]);
+
+    $cart->recalculate();
+
+    app(CreateOrderLines::class)->handle($order, function ($order) {
+        return $order;
+    });
+
+    expect($order->lines->sole()->identifier)->toBe($purchasable->public_id);
+});
