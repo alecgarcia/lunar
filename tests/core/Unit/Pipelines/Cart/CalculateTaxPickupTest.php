@@ -166,3 +166,16 @@ test('leaves shipped carts on the shipping address', function () {
 
     expect(pickupTaxTotal($cart))->toBe(30);
 });
+
+test('uses the shipping address when the location does not tax pickups', function () {
+    $this->location->update(['taxes_pickup_orders' => false]);
+
+    $cart = pickupTaxCart();
+    $cart->setShippingAddress(ohioAddress());
+
+    expect(pickupTaxTotal($cart))->toBe(30);
+});
+
+test('taxes pickups at a location unless told otherwise', function () {
+    expect($this->location->fresh()->taxes_pickup_orders)->toBeTrue();
+});

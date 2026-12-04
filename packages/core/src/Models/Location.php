@@ -26,6 +26,7 @@ use Spatie\LaravelBlink\BlinkFacade as Blink;
  * @property string $handle
  * @property bool $default
  * @property bool $accepts_pickup
+ * @property bool $taxes_pickup_orders Whether goods collected here are taxed at this location
  * @property ?string $line_one
  * @property ?string $line_two
  * @property ?string $line_three
@@ -54,9 +55,17 @@ class Location extends Base
     /**
      * {@inheritDoc}
      */
+    protected $attributes = [
+        'taxes_pickup_orders' => true,
+    ];
+
+    /**
+     * {@inheritDoc}
+     */
     protected $casts = [
         'default' => 'boolean',
         'accepts_pickup' => 'boolean',
+        'taxes_pickup_orders' => 'boolean',
         'meta' => AsArrayObject::class,
     ];
 

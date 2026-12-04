@@ -122,14 +122,14 @@ class CalculateTax
 
     /**
      * Where goods collected from the cart's pickup location are handed over,
-     * or null when there is no location with an address to tax.
+     * or null when the location does not tax pickups or has no address to tax.
      */
     protected function pickupAddress(Cart $cart, ?ShippingOption $shippingOption): ?CartAddress
     {
         $location = collect([$cart->loadMissing('pickupLocation')->pickupLocation, $shippingOption?->pickupLocation])
             ->first(fn (?Location $location) => $location?->accepts_pickup) ?? Location::defaultPickup();
 
-        if (! $location?->country_id) {
+        if (! $location?->taxes_pickup_orders || ! $location->country_id) {
             return null;
         }
 
