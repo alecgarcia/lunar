@@ -3,10 +3,15 @@
 namespace Lunar\Core\Pipelines\Cart;
 
 use Closure;
+use Lunar\Core\Contracts\Actions\Fulfilment\ResolvesCartFulfilment;
 use Lunar\Core\DataObjects\PriceValue;
+use Lunar\Core\DataTypes\ShippingOption;
+use Lunar\Core\Drivers\FulfilmentMethods\Pickup;
 use Lunar\Core\Facades\ShippingManifest;
 use Lunar\Core\Facades\Taxes;
 use Lunar\Core\Models\Cart;
+use Lunar\Core\Models\CartAddress;
+use Lunar\Core\Models\Location;
 use Lunar\Core\ValueObjects\Cart\TaxBreakdown;
 use Lunar\Core\ValueObjects\Cart\TaxBreakdownAmount;
 
@@ -22,10 +27,21 @@ class CalculateTax
         /** @var Cart $cart */
         $taxBreakDownAmounts = collect();
 
+        $shippingOption = $cart->shippingOptionOverride ?: ShippingManifest::getShippingOption($cart);
+
+        $fulfilment = app(ResolvesCartFulfilment::class)->execute($cart, withShippingOption: false);
+        $pickupAddress = $this->pickupAddress($cart, $shippingOption);
+
         foreach ($cart->lines as $cartLine) {
             $subTotal = $cartLine->subTotalDiscounted ?: $cartLine->subTotal;
 
-            $taxBreakDownResult = Taxes::setShippingAddress($cart->shippingAddress)
+            // The option is not given to the resolver, which would recalculate the cart.
+            $method = $fulfilment->forLine($cartLine)?->getKey()
+                ?? ($shippingOption?->isPickup() && $cartLine->purchasable->isShippable() ? Pickup::KEY : null);
+
+            $address = $method === Pickup::KEY && $pickupAddress ? $pickupAddress : $cart->shippingAddress;
+
+            $taxBreakDownResult = Taxes::setShippingAddress($address)
                 ->setBillingAddress($cart->billingAddress)
                 ->setCurrency($cart->currency)
                 ->setPurchasable($cartLine->purchasable)
@@ -54,12 +70,12 @@ class CalculateTax
         $taxTotal = PriceValue::sum($cart->lines->pluck('taxAmount'), $cart->currency);
         $taxBreakDownAmounts = $taxBreakDown->amounts->filter()->flatten();
 
-        $shippingOption = $cart->shippingOptionOverride ?: ShippingManifest::getShippingOption($cart);
-
         if ($shippingOption) {
             $shippingSubTotal = PriceValue::sum($cart->shippingBreakdown->items->pluck('price'), $cart->currency);
 
-            $shippingTax = Taxes::setShippingAddress($cart->shippingAddress)
+            $shippingTax = Taxes::setShippingAddress(
+                $shippingOption->isPickup() && $pickupAddress ? $pickupAddress : $cart->shippingAddress
+            )
                 ->setCurrency($cart->currency)
                 ->setPurchasable($shippingOption)
                 ->setTaxZone($cart->taxZone)
@@ -102,5 +118,21 @@ class CalculateTax
         );
 
         return $next($cart);
+    }
+
+    /**
+     * Where goods collected from the cart's pickup location are handed over,
+     * or null when there is no location with an address to tax.
+     */
+    protected function pickupAddress(Cart $cart, ?ShippingOption $shippingOption): ?CartAddress
+    {
+        $location = collect([$cart->loadMissing('pickupLocation')->pickupLocation, $shippingOption?->pickupLocation])
+            ->first(fn (?Location $location) => $location?->accepts_pickup) ?? Location::defaultPickup();
+
+        if (! $location?->country_id) {
+            return null;
+        }
+
+        return new CartAddress($location->only(['line_one', 'city', 'state', 'postcode', 'country_id']));
     }
 }
